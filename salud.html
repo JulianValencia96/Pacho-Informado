@@ -1,0 +1,160 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head><title>Salud - Pacho Informado</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --pacho-bg: #4279C2;
+            --pacho-accent: #2c3e50;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fff; }
+        
+        /* Navbar */
+        .navbar { background-color: var(--pacho-bg) !important; padding: 15px 0; }
+        .navbar-nav .nav-link { 
+            color: white !important; 
+            margin: 0 15px; 
+            padding: 0 20px !important; 
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .navbar-brand { color: white !important; font-weight: bold; }
+        .dropdown-menu { background-color: var(--pacho-bg); border: none; }
+        .dropdown-item { color: white !important; }
+        .dropdown-item:hover { background-color: rgba(255,255,255,0.1); }
+
+        /* Banner */
+        .banner-header {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .banner-header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+        .banner-header h1 { position: relative; z-index: 1; font-size: 3rem; font-weight: bold; }
+
+        /* Cards */
+        .card { border: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: 0.3s; margin-bottom: 20px; }
+        .card:hover { transform: translateY(-5px); }
+        .card-img-top { height: 200px; object-fit: cover; }
+
+        /* Footer */
+        .footer-custom { 
+            background-color: var(--pacho-bg) !important; 
+            color: white; 
+            padding: 40px 0; 
+            margin-top: 60px;
+        }
+        .footer-custom a { color: white; font-size: 1.5rem; margin-right: 20px; text-decoration: none; }
+        
+        /* Pacho Check Styles */
+        #search-result { display: none; margin-top: 20px; }
+        .loading-spinner { display: none; }
+    </style>
+</head>
+        <body>
+            
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">PACHO INFORMADO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Programas</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="formacion.html">Formación</a></li>
+                            <li><a class="dropdown-item" href="recreacion.html">Recreación</a></li>
+                            <li><a class="dropdown-item" href="economia.html">Economía</a></li>
+                            <li><a class="dropdown-item" href="salud.html">Salud</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pachocheck.html">Pacho Check</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+            <div class="banner-header" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1200');">
+                <h1>Porque mereces sentirte bien...</h1>
+            </div>
+            <div class="container">
+                <p class="lead mb-5 text-center">Traemos campañas y programas de salud en distintas areas para ti y los de tu casa, porque la salud es un tema de todos y para todos, ven y conoce los espacios que hemos diseñado para el bienestar común.</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="imagenes/vacunacion.jpg" class="card-img-top">
+                            <div class="card-body">
+                                <h3>Jornada de Vacunación</h3>
+                                <p>Esquema completo para niños y refuerzos para adultos.</p>
+                                <p><strong>Fecha:</strong> Último sábado de cada mes</p>
+                                <p><strong>Lugar:</strong> Hospital San Rafael, Pacho</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=400" class="card-img-top">
+                            <div class="card-body">
+                                <h3>Salud Oral</h3>
+                                <p>Limpieza y diagnóstico preventivo gratuito para estudiantes.</p>
+                                <p><strong>Horario:</strong> Lun a Vie 8:00 AM</p>
+                                <p><strong>Lugar:</strong> Centro de Salud Comunal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img src="imagenes/salud-mental.png" class="card-img-top">
+                            <div class="card-body">
+                                <h3>Salud Mental</h3>
+                                <p>Charlas de orientación y manejo de estrés comunitario.</p>
+                                <p><strong>Horario:</strong> Miércoles 5:00 PM</p>
+                                <p><strong>Lugar:</strong> Auditorio Municipal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 d-flex justify-content-start">
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                </div>
+                <div class="col-md-4 text-center">
+                    <p class="mb-0">Correo: info@pacho.gov.co</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <p class="mb-0"><i class="bi bi-telephone-fill"></i> 3016633388</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        </body>
+        </html>
+    
